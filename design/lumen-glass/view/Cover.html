@@ -1,0 +1,49 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html data-theme="dark">
+<head><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><meta charset="utf-8"><title>Lumen Glass — cover</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  .cv { position: relative; width: 960px; height: 300px; overflow: hidden; background: var(--surface); }
+  .cv svg { position: absolute; inset: 0; }
+  .g { fill: var(--surface); }
+  .p { fill: var(--primary); }
+  .pc { fill: var(--primary-container); }
+  .t { fill: var(--tertiary); }
+  .sc { fill: var(--secondary-container); }
+  .r-xl { rx: var(--radius-xl); }
+  .r-lg { rx: var(--radius-lg); }
+  .r-md { rx: var(--radius-md); }
+  .r-sm { rx: var(--radius-sm); }
+  .pill { rx: 10px; }
+  .txt { position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+  .name { font: 300 104px/0.95 var(--font-display); letter-spacing: -3px; color: var(--on-surface); margin: 0; }
+  .tag { font: 400 14px/20px var(--font-ui); color: var(--on-surface-variant); margin: 12px 0 0; }
+</style></head>
+<body><select id="lg-theme" style="position:fixed;top:8px;right:8px;z-index:99" onchange="document.documentElement.dataset.theme=this.value"><option value="dark">Dynamic dark</option><option value="light">Dynamic light</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox Dark</option><option value="rosepine-moon">Rosé Pine Moon</option><option value="kanagawa-dark">Kanagawa Dark</option><option value="sakura">Sakura</option></select>
+<div class="cv">
+  <!--
+    blocks: primary 280×168 (radius-xl), secondary-container slab 176×296 (radius-xl, bleeds right+bottom), tertiary 136×112 (radius-lg), primary-container 128×112 (radius-md)
+    arrangement: staggered stack right of x=520, apricot slab bleeding off the top, lagoon and tint beneath it, mist slab bleeding off the right edge
+    pattern: "Shape is state" (README) → pills that morph from disc to capsule, 12 units cut from the slab in the ground, one lit in primary like the active workspace
+    scales: gaps space-4 (16px), pill height 20 with rx half, block corners radius-xl / radius-lg / radius-md
+  -->
+  <svg viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+    <rect class="p r-xl" x="520" y="-40" width="280" height="168"/>
+    <rect class="t r-lg" x="520" y="144" width="136" height="112"/>
+    <rect class="pc r-md" x="672" y="144" width="128" height="112"/>
+    <rect class="sc r-xl" x="816" y="24" width="176" height="296"/>
+    <g>
+      <rect class="g pill" x="840" y="56" width="20" height="20"/><rect class="g pill" x="868" y="56" width="20" height="20"/><rect class="g pill" x="896" y="56" width="20" height="20"/>
+      <rect class="g pill" x="840" y="96" width="20" height="20"/><rect class="g pill" x="868" y="96" width="36" height="20"/><rect class="g pill" x="912" y="96" width="20" height="20"/>
+      <rect class="p pill" x="840" y="136" width="56" height="20"/><rect class="g pill" x="904" y="136" width="20" height="20"/><rect class="g pill" x="932" y="136" width="20" height="20"/>
+      <rect class="g pill" x="840" y="176" width="36" height="20"/><rect class="g pill" x="884" y="176" width="20" height="20"/><rect class="g pill" x="912" y="176" width="20" height="20"/>
+    </g>
+  </svg>
+  <div class="txt">
+    <p class="name">Lumen<br>Glass</p>
+    <p class="tag">One frame, any edge: a fluid Material shell for Hyprland.</p>
+  </div>
+</div>
+</body>
+</html>

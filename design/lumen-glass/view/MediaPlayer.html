@@ -1,0 +1,21 @@
+<!-- @dsCard group="Shell" height=280 -->
+<!doctype html>
+<html data-theme="dark">
+<head><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><meta charset="utf-8"><title>MediaPlayer — preview</title></head>
+<body><select id="lg-theme" style="position:fixed;top:8px;right:8px;z-index:99" onchange="document.documentElement.dataset.theme=this.value"><option value="dark">Dynamic dark</option><option value="light">Dynamic light</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox Dark</option><option value="rosepine-moon">Rosé Pine Moon</option><option value="kanagawa-dark">Kanagawa Dark</option><option value="sakura">Sakura</option></select>
+<div class="lg-wall">
+<div class="lg-media lg-glass">
+  <div class="lg-media-art" aria-hidden="true"><i style="width:120px;height:120px;left:-30px;top:30px;background:var(--primary)"></i><i style="width:56px;height:56px;left:48px;top:-12px;background:var(--secondary)"></i></div>
+  <div><div class="over">Now playing · Spotify</div><div class="title">Night Drive Through Akihabara</div><div class="artist">Lumen Ensemble</div></div>
+  <div class="lg-media-wave"><span>1:42</span>
+    <svg viewBox="0 0 280 16" preserveAspectRatio="none" aria-hidden="true"><path class="played" fill="none" stroke-width="4" stroke-linecap="round" d="M2 8 q 5 -6 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0"/><path class="left" fill="none" stroke-width="4" stroke-linecap="round" d="M134 8 H278"/></svg>
+    <span>3:56</span></div>
+  <div class="lg-media-ctl">
+    <button class="lg-btn lg-btn--glass lg-iconbtn" aria-label="Previous"><span class="lg-icon is-fill" aria-hidden="true">skip_previous</span></button>
+    <button class="lg-play" aria-label="Pause"><span class="lg-icon is-fill" aria-hidden="true">pause</span></button>
+    <button class="lg-btn lg-btn--glass lg-iconbtn" aria-label="Next"><span class="lg-icon is-fill" aria-hidden="true">skip_next</span></button>
+  </div>
+</div>
+</div>
+</body>
+</html>

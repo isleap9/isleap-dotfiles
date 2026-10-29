@@ -1,0 +1,23 @@
+<!-- @dsCard group="Shell" height=310 -->
+<!doctype html>
+<html data-theme="dark">
+<head><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><meta charset="utf-8"><title>Notification — preview</title></head>
+<body><select id="lg-theme" style="position:fixed;top:8px;right:8px;z-index:99" onchange="document.documentElement.dataset.theme=this.value"><option value="dark">Dynamic dark</option><option value="light">Dynamic light</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox Dark</option><option value="rosepine-moon">Rosé Pine Moon</option><option value="kanagawa-dark">Kanagawa Dark</option><option value="sakura">Sakura</option></select>
+<div class="lg-wall">
+<div style="display:grid;gap:12px">
+<div class="lg-notif-stack"><div class="lg-notif-peek"></div>
+<div class="lg-notif lg-glass">
+  <div class="app"><span class="lg-icon is-fill" aria-hidden="true">download_done</span></div>
+  <div><div class="head"><span class="src">Firefox</span><span class="time">21:46</span></div><div class="summary">Download complete</div><div class="body">AkariOS-latest.iso · 5.2 GB</div></div>
+  <button class="lg-bar-btn" aria-label="Dismiss"><span class="lg-icon" aria-hidden="true">close</span></button>
+  <div class="actions"><button class="lg-chip"><span class="lg-icon" aria-hidden="true">folder_open</span>Show in folder</button><button class="lg-chip lg-chip--glass">Open</button></div>
+</div></div>
+<div class="lg-notif lg-glass" style="width:380px">
+  <div class="app is-urgent"><span class="lg-icon is-fill" aria-hidden="true">battery_alert</span></div>
+  <div><div class="head"><span class="src">Power</span><span class="time">21:40</span></div><div class="summary">Battery low: 12%</div><div class="body">Plug in soon. Power saver is on.</div></div>
+  <button class="lg-bar-btn" aria-label="Dismiss"><span class="lg-icon" aria-hidden="true">close</span></button>
+</div>
+</div>
+</div>
+</body>
+</html>

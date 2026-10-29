@@ -1,0 +1,18 @@
+<!-- @dsCard group="Desktop" height=200 -->
+<!doctype html>
+<html data-theme="dark">
+<head><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><meta charset="utf-8"><title>ClockWidget — preview</title></head>
+<body><select id="lg-theme" style="position:fixed;top:8px;right:8px;z-index:99" onchange="document.documentElement.dataset.theme=this.value"><option value="dark">Dynamic dark</option><option value="light">Dynamic light</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox Dark</option><option value="rosepine-moon">Rosé Pine Moon</option><option value="kanagawa-dark">Kanagawa Dark</option><option value="sakura">Sakura</option></select>
+<div class="lg-wall">
+<div class="lg-clock lg-glass">
+  <div><div class="lg-clock-time">21:47</div><div class="lg-clock-date">Thursday, 29 October</div></div>
+  <svg class="lg-clock-ring" viewBox="0 0 96 96" role="img" aria-label="91 percent of the day elapsed">
+    <circle class="track" cx="48" cy="48" r="40" fill="none" stroke-width="8"/>
+    <circle class="arc" cx="48" cy="48" r="40" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="228.7 251.3" transform="rotate(-90 48 48)"/>
+    <text x="48" y="50" text-anchor="middle">91%</text>
+    <text class="sub" x="48" y="64" text-anchor="middle">OF DAY</text>
+  </svg>
+</div>
+</div>
+</body>
+</html>

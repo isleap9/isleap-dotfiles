@@ -1,0 +1,15 @@
+<!-- @dsCard group="Shell" height=520 -->
+<!doctype html>
+<html data-theme="dark">
+<head><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><meta charset="utf-8"><title>Frame — preview</title></head>
+<body><select id="lg-theme" style="position:fixed;top:8px;right:8px;z-index:99" onchange="document.documentElement.dataset.theme=this.value"><option value="dark">Dynamic dark</option><option value="light">Dynamic light</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox Dark</option><option value="rosepine-moon">Rosé Pine Moon</option><option value="kanagawa-dark">Kanagawa Dark</option><option value="sakura">Sakura</option></select>
+<div class="lg-stage">
+<div style="display:grid;gap:20px;width:100%">
+<div style="display:flex;gap:16px;flex-wrap:wrap"><div class="lg-mini is-on" role="radio" aria-checked="true"><div class="lg-shell is-left"><div class="lg-cbar"><span class="dot p"></span><span class="dot"></span><span class="dot"></span><span class="grow"></span><span class="dot t"></span></div><div class="lg-screen"></div></div>Left</div><div class="lg-mini" role="radio" aria-checked="false"><div class="lg-shell is-top"><div class="lg-cbar"><span class="dot p"></span><span class="dot"></span><span class="dot"></span><span class="grow"></span><span class="dot t"></span></div><div class="lg-screen"></div></div>Top</div><div class="lg-mini" role="radio" aria-checked="false"><div class="lg-shell is-right"><div class="lg-cbar"><span class="dot p"></span><span class="dot"></span><span class="dot"></span><span class="grow"></span><span class="dot t"></span></div><div class="lg-screen"></div></div>Right</div><div class="lg-mini" role="radio" aria-checked="false"><div class="lg-shell is-bottom"><div class="lg-cbar"><span class="dot p"></span><span class="dot"></span><span class="dot"></span><span class="grow"></span><span class="dot t"></span></div><div class="lg-screen"></div></div>Bottom</div></div>
+<div style="display:flex;gap:24px;align-items:center">
+<div class="lg-swap" aria-hidden="true"><div class="scr"></div></div>
+<div style="max-width:380px;font:400 14px/20px var(--font-ui);color:var(--on-surface-variant)"><div style="font:600 15px/20px var(--font-ui);color:var(--on-surface);margin-bottom:6px">Bar position</div>Pick any edge in Settings. The screen area slides into its new rounded cutout on the standard easing while the bar re-lays its contents along the new axis.</div>
+</div></div>
+</div>
+</body>
+</html>

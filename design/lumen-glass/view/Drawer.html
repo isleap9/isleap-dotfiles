@@ -1,0 +1,15 @@
+<!-- @dsCard group="Shell" height=480 -->
+<!doctype html>
+<html data-theme="dark">
+<head><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><meta charset="utf-8"><title>Drawer — preview</title></head>
+<body><select id="lg-theme" style="position:fixed;top:8px;right:8px;z-index:99" onchange="document.documentElement.dataset.theme=this.value"><option value="dark">Dynamic dark</option><option value="light">Dynamic light</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox Dark</option><option value="rosepine-moon">Rosé Pine Moon</option><option value="kanagawa-dark">Kanagawa Dark</option><option value="sakura">Sakura</option></select>
+<div class="lg-stage">
+<div class="lg-shell is-left" style="width:928px;height:440px"><div class="lg-cbar"><button class="lg-cbar-btn lg-cbar-logo" aria-label="Launcher"><span class="lg-icon is-fill" aria-hidden="true">blur_on</span></button><span class="grow"></span></div><div class="lg-screen">
+<div class="lg-drawer lg-drawer--top" style="left:300px;width:280px;height:64px"><div style="font:600 12px/16px var(--font-ui);color:var(--on-surface-variant);padding:12px 18px;display:flex;gap:8px;align-items:center"><span class="lg-icon" aria-hidden="true">south</span> top: dashboard, notifications</div></div>
+<div class="lg-drawer lg-drawer--bottom" style="left:300px;width:280px;height:64px"><div style="font:600 12px/16px var(--font-ui);color:var(--on-surface-variant);padding:12px 18px;display:flex;gap:8px;align-items:center"><span class="lg-icon" aria-hidden="true">north</span> bottom: launcher</div></div>
+<div class="lg-drawer lg-drawer--right" style="top:150px;width:200px;height:110px"><div style="font:600 12px/16px var(--font-ui);color:var(--on-surface-variant);padding:12px 18px;display:flex;gap:8px;align-items:center"><span class="lg-icon" aria-hidden="true">west</span> right: session, OSD</div></div>
+<div class="lg-drawer lg-drawer--left" style="top:150px;width:200px;height:110px"><div style="font:600 12px/16px var(--font-ui);color:var(--on-surface-variant);padding:12px 18px;display:flex;gap:8px;align-items:center"><span class="lg-icon" aria-hidden="true">east</span> bar side: popouts</div></div>
+</div></div>
+</div>
+</body>
+</html>
