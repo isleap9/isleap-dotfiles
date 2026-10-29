@@ -1,6 +1,11 @@
 # isleap-dotfiles
 
-Hyprland rice on Arch: Hyprland configured in Lua (0.55+, no hyprland.conf), a from-scratch Quickshell desktop in `config/quickshell/`, 24 static themes plus matugen dynamic theming, synced to `~/.config` by `sync.sh` / `install.sh`.
+Hyprland rice on Arch: Hyprland configured in Lua (0.55+, no hyprland.conf), a from-scratch Quickshell desktop, 24 static themes plus matugen dynamic theming.
+
+## Where to edit (important)
+- The live configs are in `~/.config/` (`~/.config/quickshell`, `~/.config/hypr`, `~/.config/matugen`, `~/.config/waybar/scripts`, …). Edit those: Quickshell hot-reloads on save.
+- `config/` in this repo is a mirror. `./sync.sh` copies `~/.config` → `config/` and DELETES anything in `config/` that isn't live, so never edit `config/` directly; your changes would be wiped. After a phase works, run `./sync.sh`, then commit.
+- `install.sh` goes the other way (repo → machine) for fresh installs.
 
 ## Design system: Lumen Glass
 
