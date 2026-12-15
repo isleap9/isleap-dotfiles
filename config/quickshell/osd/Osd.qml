@@ -80,6 +80,7 @@ Scope {
                 height: 64
                 radius: 32
                 color: Theme.bg1
+                antialiasing: true
                 border.width: 1
                 border.color: Theme.bg3
                 opacity: motion.opacityValue
@@ -115,6 +116,7 @@ Scope {
                         implicitWidth: 44
                         implicitHeight: 44
                         radius: 22
+                        antialiasing: true
                         color: pill.active ? Theme.accent : Theme.bg3
                         Behavior on color { ColorAnimation { duration: 150 } }
                         Text {

@@ -12,6 +12,7 @@ Rectangle {
     implicitWidth: 52
     implicitHeight: 32
     radius: 16
+    antialiasing: true
     color: checked ? Theme.accent : Theme.bg3
     border.width: checked ? 0 : 2
     border.color: Theme.fg2
@@ -20,6 +21,7 @@ Rectangle {
     Rectangle {
         readonly property int d: root.checked ? 24 : area.pressed ? 26 : 16
         width: d; height: d; radius: d / 2
+        antialiasing: true
         anchors.verticalCenter: parent.verticalCenter
         x: root.checked ? parent.width - width - 4 : 8 - (d - 16) / 2
         color: root.checked ? Theme.bg0 : Theme.fg2

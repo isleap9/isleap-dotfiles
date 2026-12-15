@@ -20,6 +20,7 @@ Rectangle {
 
     implicitHeight: 64
     radius: on ? 20 : 32
+    antialiasing: true
     color: on ? Theme.accent : BarConfig.surface(Theme.bg2)
     opacity: available ? 1 : 0.45
     Behavior on radius { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
@@ -29,6 +30,7 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: parent.radius
+        antialiasing: true
         color: root.fg
         opacity: area.pressed ? 0.12 : area.containsMouse ? 0.06 : 0
     }
@@ -51,15 +53,18 @@ Rectangle {
             implicitWidth: 44
             implicitHeight: 44
             radius: 22
+            antialiasing: true
             color: root.on ? Qt.rgba(0, 0, 0, 0.12) : Theme.bg3
             Text {
                 anchors.centerIn: parent
                 text: root.icon
                 color: root.fg
+                renderType: Text.NativeRendering
                 font.family: Theme.iconFont
+                font.hintingPreference: Font.PreferNoHinting
                 property real fill: root.on ? 1 : 0
                 Behavior on fill { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
-                font.variableAxes: Theme.iconAxesWith(fill)
+                font.variableAxes: Theme.iconAxesWith(fill, 21)
                 font.pixelSize: 21
             }
         }
@@ -91,6 +96,7 @@ Rectangle {
             implicitWidth: 36
             implicitHeight: 52
             radius: 18
+            antialiasing: true
             color: moreArea.containsMouse ? Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.12) : "transparent"
             Text {
                 anchors.centerIn: parent

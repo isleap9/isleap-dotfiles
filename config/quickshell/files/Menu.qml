@@ -44,6 +44,7 @@ Item {
         width: 248
         height: col.implicitHeight + 16
         radius: 18
+        antialiasing: true
         color: Theme.bg1
         border.width: 1
         border.color: Qt.rgba(Theme.fg1.r, Theme.fg1.g, Theme.fg1.b, 0.06)
@@ -103,6 +104,7 @@ Item {
                         visible: !row.sep
                         anchors.fill: parent
                         radius: 12
+                        antialiasing: true
                         color: row.modelData.danger ? Theme.red : Theme.fg1
                         opacity: !row.usable ? 0 : itemArea.pressed ? 0.12 : itemArea.containsMouse ? 0.08 : 0
                         Behavior on opacity { NumberAnimation { duration: 100 } }

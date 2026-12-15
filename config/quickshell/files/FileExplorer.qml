@@ -776,20 +776,8 @@ Variants {
             color: BarConfig.surface(Theme.bg0)
         }
 
-        WindowTitleBar {
-            id: titleBar
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            windowTitle: win.title
-            sidebarWidth: 236
-            sidebarColor: BarConfig.surface(Theme.bg1)
-            color: "transparent"
-            onCloseRequested: win.closeWindow()
-        }
-
         RowLayout {
-            anchors.top: titleBar.bottom
+            anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -834,12 +822,14 @@ Variants {
                         implicitWidth: fabRow.implicitWidth + 36
                         implicitHeight: 52
                         radius: fabArea.pressed ? 12 : 16
+                        antialiasing: true
                         Behavior on radius { NumberAnimation { duration: 120 } }
                         color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
                         opacity: win.searching ? 0.38 : 1
                         Rectangle {
                             anchors.fill: parent
                             radius: parent.radius
+                            antialiasing: true
                             color: Theme.accent
                             opacity: fabArea.pressed ? 0.12 : fabArea.containsMouse ? 0.08 : 0
                         }
@@ -900,6 +890,7 @@ Variants {
                                 y: nav.activeItem ? nav.activeItem.y : 0
                                 height: 44
                                 radius: 22
+                                antialiasing: true
                                 color: Theme.accent
                                 Behavior on y {
                                     enabled: pill.ready
@@ -953,6 +944,7 @@ Variants {
                                 id: usedBar
                                 height: parent.height
                                 radius: 3
+                                antialiasing: true
                                 width: Math.max(6, (parent.width - 4) * parent.used)
                                 color: parent.used > 0.9 ? Theme.red : Theme.accent
                                 Behavior on width { NumberAnimation { duration: Theme.animMs * 2; easing.type: Easing.OutCubic } }
@@ -963,6 +955,7 @@ Variants {
                                 width: parent.width - usedBar.width - 4
                                 height: parent.height
                                 radius: 3
+                                antialiasing: true
                                 color: Theme.bg2
                             }
                         }
@@ -993,6 +986,7 @@ Variants {
                         Layout.leftMargin: 6
                         implicitHeight: 44
                         radius: 22
+                        antialiasing: true
                         color: Theme.bg1
                         border.width: pathInput.activeFocus ? 2 : 0
                         border.color: Theme.accent
@@ -1060,10 +1054,12 @@ Variants {
                                             height: 32
                                             width: crumbContent.implicitWidth + 20
                                             radius: 16
+                                            antialiasing: true
                                             color: crumb.last ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : "transparent"
                                             Rectangle {
                                                 anchors.fill: parent
                                                 radius: parent.radius
+                                                antialiasing: true
                                                 color: Theme.fg1
                                                 opacity: crumbArea.pressed ? 0.12 : crumbArea.containsMouse ? 0.08 : 0
                                             }
@@ -1147,6 +1143,7 @@ Variants {
                         Layout.leftMargin: 6
                         implicitHeight: 44
                         radius: 22
+                        antialiasing: true
                         color: Theme.bg1
                         border.width: searchField.activeFocus ? 2 : 0
                         border.color: Theme.accent
@@ -1221,6 +1218,7 @@ Variants {
                                 height: 40
                                 Behavior on width { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
                                 radius: on ? 20 : 8
+                                antialiasing: true
                                 topLeftRadius: index === 0 || on ? 20 : 6
                                 bottomLeftRadius: index === 0 || on ? 20 : 6
                                 topRightRadius: index === 1 || on ? 20 : 6
@@ -1230,6 +1228,7 @@ Variants {
                                 Rectangle {
                                     anchors.fill: parent
                                     radius: 8
+                                    antialiasing: true
                                     color: seg.on ? Theme.bg0 : Theme.fg1
                                     opacity: segArea.pressed ? 0.12 : segArea.containsMouse ? 0.08 : 0
                                 }
@@ -1335,6 +1334,7 @@ Variants {
                         anchors.fill: parent
                         anchors.margins: 6
                         radius: 24
+                        antialiasing: true
                         color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.06)
                         border.width: 2
                         border.color: Theme.accent
@@ -1500,6 +1500,7 @@ Variants {
                             width: Math.abs(band.cur.x - band.start.x)
                             height: Math.abs(band.cur.y - band.start.y)
                             radius: 8
+                            antialiasing: true
                             color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
                             border.width: 1
                             border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.7)
@@ -1519,6 +1520,7 @@ Variants {
                             implicitWidth: 96
                             implicitHeight: 96
                             radius: 32
+                            antialiasing: true
                             color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.12)
                             CenteredIcon {
                                 text: win.searching ? "search_off" : win.inTrash ? "delete" : "folder_open"
@@ -1682,6 +1684,7 @@ Variants {
                 width: Math.max(24, countLabel.implicitWidth + 12)
                 height: 24
                 radius: 12
+                antialiasing: true
                 color: Theme.accent
                 Text {
                     id: countLabel
@@ -1695,7 +1698,7 @@ Variants {
             }
         }
 
-        WindowResizeHandles { active: !titleBar.maximized }
+        WindowResizeHandles {}
 
         // Overlays
         Menu { id: menu }
@@ -1713,6 +1716,7 @@ Variants {
             width: Math.min(toastLabel.implicitWidth + 40, parent.width - 48)
             height: 48
             radius: 12
+            antialiasing: true
             color: Theme.fg1
             Text {
                 id: toastLabel
@@ -1759,6 +1763,7 @@ Variants {
             Rectangle {
                 anchors.fill: parent
                 radius: 22
+                antialiasing: true
                 color: navItem.active ? Theme.bg0 : Theme.fg1
                 opacity: navArea.pressed ? 0.12 : navArea.containsMouse ? 0.08 : 0
             }
@@ -1766,6 +1771,7 @@ Variants {
             Rectangle {
                 anchors.fill: parent
                 radius: 22
+                antialiasing: true
                 color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
                 border.width: 2
                 border.color: Theme.accent

@@ -51,6 +51,7 @@ Rectangle {
     radius: open ? 12 : 20
     Behavior on radius { NumberAnimation { duration: 150 } }
     color: Theme.bg2
+    antialiasing: true
     border.width: open ? 2 : 0
     border.color: Theme.accent
 
@@ -58,6 +59,7 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: parent.radius
+        antialiasing: true
         color: Theme.fg1
         opacity: fieldArea.pressed ? 0.12 : fieldArea.containsMouse ? 0.08 : 0
         Behavior on opacity { NumberAnimation { duration: 100 } }
@@ -126,6 +128,7 @@ Rectangle {
             height: Math.min(natural, root.maxMenuHeight, above ? spaceAbove : spaceBelow)
             radius: 16
             color: Theme.bg1
+            antialiasing: true
             border.width: 1
             border.color: Qt.rgba(Theme.fg1.r, Theme.fg1.g, Theme.fg1.b, 0.06)
 
@@ -156,6 +159,7 @@ Rectangle {
                 height: root.searchable ? 40 : 0
                 radius: 20
                 color: Theme.bg0
+                antialiasing: true
                 border.width: search.activeFocus ? 2 : 0
                 border.color: Theme.accent
                 RowLayout {
@@ -230,11 +234,13 @@ Rectangle {
                     width: list.width - (list.contentHeight > list.height ? 12 : 0)
                     height: Math.max(44, rowContent.implicitHeight + 16)
                     radius: 12
+                    antialiasing: true
                     color: chosen ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : "transparent"
 
                     Rectangle {
                         anchors.fill: parent
                         radius: parent.radius
+                        antialiasing: true
                         color: Theme.fg1
                         opacity: rowArea.pressed ? 0.12 : rowArea.containsMouse || row.keyed ? 0.08 : 0
                         Behavior on opacity { NumberAnimation { duration: 100 } }

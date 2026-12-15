@@ -60,6 +60,7 @@ Item {
         width: 380
         height: content.implicitHeight + 48
         radius: 28
+        antialiasing: true
         color: Theme.bg1
         scale: dlg.open ? 1 : 0.9
         opacity: dlg.open ? 1 : 0
@@ -120,6 +121,7 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: 52
                 radius: 14
+                antialiasing: true
                 color: "transparent"
                 border.width: input.activeFocus ? 2 : 1
                 border.color: dlg.error ? Theme.red : input.activeFocus ? Theme.accent : Theme.fg2
@@ -184,11 +186,13 @@ Item {
         implicitHeight: 40
         implicitWidth: label.implicitWidth + 40
         radius: btnArea.pressed ? 12 : 20
+        antialiasing: true
         Behavior on radius { NumberAnimation { duration: 120 } }
         color: filled ? (danger ? Theme.red : Theme.accent) : "transparent"
         Rectangle {
             anchors.fill: parent
             radius: parent.radius
+            antialiasing: true
             color: btn.filled ? Theme.bg0 : Theme.accent
             opacity: btnArea.pressed ? 0.12 : btnArea.containsMouse ? 0.08 : 0
         }

@@ -13,6 +13,7 @@ Rectangle {
     implicitWidth: 240
     implicitHeight: 34
     radius: 17
+    antialiasing: true
     color: Theme.bg2
     border.width: input.activeFocus ? 2 : 0
     border.color: valid ? Theme.accent : Theme.red

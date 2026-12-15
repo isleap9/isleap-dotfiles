@@ -132,6 +132,7 @@ Item {
                 visible: root.editMode
                 anchors.fill: parent
                 radius: 18
+                antialiasing: true
                 color: Qt.rgba(Theme.bg0.r, Theme.bg0.g, Theme.bg0.b, 0.82)
                 border.width: 2
                 border.color: Theme.accent
@@ -201,6 +202,7 @@ Item {
         implicitWidth: chipRow.implicitWidth + 24
         implicitHeight: 32
         radius: 16
+        antialiasing: true
         color: chipArea.containsMouse ? Theme.accent : Theme.bg2
         Row {
             id: chipRow

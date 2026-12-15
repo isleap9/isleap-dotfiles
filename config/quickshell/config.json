@@ -19,7 +19,7 @@
         "iconFont": "Material Symbols Rounded"
     },
     "bar": {
-        "clock24h": false,
+        "clock24h": true,
         "customVersion": 1,
         "grouped": {
             "center": false,
@@ -30,14 +30,8 @@
         "lanes": {
             "center": [
                 {
-                    "type": "cava"
-                },
-                {
                     "style": "default",
                     "type": "workspaces"
-                },
-                {
-                    "type": "cava"
                 }
             ],
             "left": [
@@ -85,14 +79,14 @@
         },
         "look": {
             "background": "",
-            "barRadius": 26,
+            "barRadius": 21,
             "borderWidth": 0,
-            "bubbles": true,
+            "bubbles": false,
             "density": "default",
-            "opacity": 70,
+            "opacity": 90,
             "outerCorners": true,
             "roundness": 100,
-            "solidGap": 0,
+            "solidGap": 18,
             "solidWidth": "full",
             "textColor": "surface",
             "textWeight": "bold"
@@ -194,7 +188,7 @@
         "barHidden": [
         ],
         "main": "DP-3",
-        "popups": "focused"
+        "popups": "main"
     },
     "nightLight": {
         "enabled": false,

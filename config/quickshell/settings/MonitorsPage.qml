@@ -321,6 +321,7 @@ Page {
         Layout.fillWidth: true
         implicitHeight: 62
         radius: 18
+        antialiasing: true
         color: Theme.bg1
         border.width: 1
         border.color: Theme.accent
@@ -428,6 +429,7 @@ Page {
                     height: modelData.h * diagram.k - 6
                     z: screenBox.isDragged ? 1 : 0
                     radius: 12
+                    antialiasing: true
                     color: isMain ? Theme.bg3 : Theme.bg2
                     border.width: screenBox.dropBad || screenBox.cand !== null ? 3
                         : isMain || isSelected ? 3 : boxArea.containsMouse ? 2 : 1
@@ -441,6 +443,7 @@ Page {
                         anchors.fill: parent
                         anchors.margins: -5
                         radius: 16
+                        antialiasing: true
                         color: "transparent"
                         border.width: 2
                         border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45)
@@ -488,6 +491,7 @@ Page {
                         y: BarConfig.bottom ? parent.height - 16 : 8
                         height: 6
                         radius: 3
+                        antialiasing: true
                         color: screenBox.isMain ? Theme.accent : Theme.fg2
                         opacity: 0.6
                     }
@@ -541,6 +545,7 @@ Page {
                         width: chipRow.implicitWidth + 16
                         height: 20
                         radius: 10
+                        antialiasing: true
                         color: Theme.bg0
                         border.width: 1
                         border.color: screenBox.dropBad ? Theme.red : Theme.accent
@@ -964,6 +969,7 @@ Page {
                 width: Math.min(parent.width - 120, 560)
                 height: 200
                 radius: 28
+                antialiasing: true
                 color: Theme.bg0
                 border.width: 3
                 border.color: Theme.accent

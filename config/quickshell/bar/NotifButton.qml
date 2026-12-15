@@ -26,6 +26,7 @@ Pill {
             width: Math.max(height, badge.implicitWidth + 8)
             height: 15
             radius: height / 2
+            antialiasing: true
             color: BarConfig.accentColor
             // Outline in the bar color, so the badge stands out even on light accents
             border.width: 2

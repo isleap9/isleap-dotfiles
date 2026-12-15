@@ -89,6 +89,7 @@ Pill {
                         width: 74
                         height: 88
                         radius: 16
+                        antialiasing: true
                         color: index === 0 ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : BarConfig.surface(Theme.bg2)
                         Column {
                             anchors.centerIn: parent

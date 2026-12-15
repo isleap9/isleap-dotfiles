@@ -31,6 +31,7 @@ Item {
         anchors.fill: parent
         anchors.margins: item.listMode ? 1 : 4
         radius: item.listMode ? height / 2 : 20
+        antialiasing: true
         color: item.dropTarget ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.28)
             : item.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18) : "transparent"
         border.width: item.dropTarget ? 2 : item.selected && !item.listMode ? 1 : 0
@@ -45,6 +46,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: parent.radius
+            antialiasing: true
             color: item.selected ? Theme.accent : Theme.fg1
             opacity: area.pressed ? 0.12 : item.hovered ? 0.07 : 0
             Behavior on opacity { NumberAnimation { duration: 120 } }

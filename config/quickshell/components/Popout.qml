@@ -150,6 +150,7 @@ LazyLoader {
                     bottomRightRadius: win.flushRight && win.atBottom ? 0 : radius
                     bottomLeftRadius: win.flushLeft && win.atBottom ? 0 : radius
                     color: win.fill
+                    antialiasing: true
                     border.width: win.attached ? BarConfig.borderWidth : 1
                     border.color: win.attached ? BarConfig.borderColor : Theme.bg3
                 }

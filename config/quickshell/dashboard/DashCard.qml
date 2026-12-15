@@ -16,6 +16,7 @@ Rectangle {
     signal clicked
 
     radius: 18
+    antialiasing: true
     color: BarConfig.surface(clickable && hover.hovered ? Theme.bg2 : Theme.bg1)
     Behavior on color { ColorAnimation { duration: 120 } }
 

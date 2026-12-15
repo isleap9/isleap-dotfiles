@@ -35,6 +35,7 @@ Pill {
             implicitWidth: 4
             implicitHeight: 3 + (root.levels[index] ?? 0) * 2
             radius: 2
+            antialiasing: true
             color: root.textColor
 
             Behavior on implicitHeight { NumberAnimation { duration: 60 } }

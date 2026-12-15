@@ -359,6 +359,7 @@ LazyLoader {
             radius: 28
             // Same color and transparency as the bar (Settings → Bar)
             color: BarConfig.solidColor
+            antialiasing: true
             border.width: BarConfig.borderWidth > 0 ? BarConfig.borderWidth : 1
             border.color: BarConfig.borderWidth > 0 ? BarConfig.borderColor : Qt.rgba(Theme.fg1.r, Theme.fg1.g, Theme.fg1.b, 0.08)
 
@@ -425,6 +426,7 @@ LazyLoader {
                         implicitHeight: 28
                         implicitWidth: chip.implicitWidth + 20
                         radius: 14
+                        antialiasing: true
                         color: Qt.rgba(0, 0, 0, 0.35)
                         Text {
                             id: chip
@@ -443,6 +445,7 @@ LazyLoader {
                     Layout.fillWidth: true
                     implicitHeight: 52
                     radius: 26
+                    antialiasing: true
                     color: BarConfig.surface(Theme.bg1)
                     border.width: search.activeFocus ? 2 : 0
                     border.color: Theme.accent
@@ -527,6 +530,7 @@ LazyLoader {
                         height: 56
                         y: list.currentItem ? list.currentItem.y : 0
                         radius: 18
+                        antialiasing: true
                         color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
                         visible: list.count > 0
                         Behavior on y { NumberAnimation { duration: 260; easing.type: Easing.BezierSpline; easing.bezierCurve: Motion.emphasizedDecel } }
@@ -580,6 +584,7 @@ LazyLoader {
                         Rectangle {
                             anchors.fill: parent
                             radius: 18
+                            antialiasing: true
                             color: Theme.fg1
                             opacity: rowArea.pressed ? 0.10 : rowArea.containsMouse && !entry.current ? 0.05 : 0
                             Behavior on opacity { NumberAnimation { duration: 120 } }
@@ -596,6 +601,7 @@ LazyLoader {
                                 implicitWidth: 40
                                 implicitHeight: 40
                                 radius: entry.current ? 14 : 20
+                                antialiasing: true
                                 color: entry.current ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.22) : BarConfig.surface(Theme.bg2)
                                 Behavior on radius { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
                                 Behavior on color { ColorAnimation { duration: 180 } }

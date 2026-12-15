@@ -75,6 +75,7 @@ DashCard {
                         width: Math.min(parent.width, parent.height) - 2
                         height: width
                         radius: width / 2
+                        antialiasing: true
                         color: cell.isToday ? Theme.accent : "transparent"
                     }
                     Text {

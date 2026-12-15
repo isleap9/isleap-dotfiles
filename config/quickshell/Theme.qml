@@ -47,10 +47,15 @@ Singleton {
     // Style picked in Settings → Appearance (Rounded / Outlined / Sharp); Rounded if it's not one of those
     readonly property string iconFont: Config.appearance.iconFont.startsWith("Material Symbols")
         && Qt.fontFamilies().includes(Config.appearance.iconFont) ? Config.appearance.iconFont : "Material Symbols Rounded"
-    // Material 3 "fluid" icons: outlined at rest, filling in smoothly on hover / when active.
-    // iconAxesWith(fill): fill 0–1 (animate it); "Always filled" in Settings forces 1.
-    function iconAxesWith(fill) {
-        return { "FILL": Config.icons.filled ? 1 : fill, "wght": Config.icons.weight, "GRAD": 0, "opsz": 24 };
+    // Material 3 "fluid" icons (like end-4's MaterialSymbol): outlined at rest, filling in
+    // smoothly on hover / when active. "Always filled" in Settings forces fill to 1.
+    // Fill is quantized to 0.1 steps to avoid remapping the font every frame, and the weight
+    // rises toward DemiBold as the icon fills.
+    function iconAxesWith(fill, size) {
+        const f = Config.icons.filled ? 1 : Math.max(0, Math.min(1, fill || 0));
+        const quantized = Math.round(f * 10) / 10;
+        const weight = Math.min(700, Config.icons.weight + Math.round(quantized * 200));
+        return { "FILL": quantized, "wght": weight, "GRAD": 0, "opsz": size ?? 24 };
     }
     readonly property var iconAxes: iconAxesWith(0)
     readonly property int fontSize: Config.appearance.fontSize

@@ -42,6 +42,7 @@ Item {
         anchors.fill: parent
         visible: !root.systemStyle && !thumb.visible
         radius: Math.round(root.size * 0.28)
+        antialiasing: true
         color: root.isDir ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, root.active ? 0.22 : 0.13)
             : root.active ? Theme.bg2 : Theme.bg1
         Behavior on color { ColorAnimation { duration: 150 } }

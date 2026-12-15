@@ -116,6 +116,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             implicitHeight: 44
                             radius: 22
+                            antialiasing: true
                             color: Theme.bg2
                             border.width: pw.activeFocus ? 2 : 0
                             border.color: Theme.accent

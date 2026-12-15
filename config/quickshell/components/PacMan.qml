@@ -46,6 +46,7 @@ Item {
         width: Math.round(root.size * 0.24)
         height: width
         radius: width / 2
+        antialiasing: true
         color: root.color
     }
 

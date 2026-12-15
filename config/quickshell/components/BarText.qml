@@ -17,8 +17,10 @@ Text {
     Behavior on fill { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
 
     color: pill ? (icon ? pill.iconColor : pill.textColor) : BarConfig.textColor
+    renderType: icon ? Text.NativeRendering : Text.QtRendering
     font.family: icon ? Theme.iconFont : Theme.font
-    font.variableAxes: icon ? Theme.iconAxesWith(fill) : ({})
+    font.hintingPreference: icon ? Font.PreferNoHinting : Font.PreferDefaultHinting
+    font.variableAxes: icon ? Theme.iconAxesWith(fill, BarConfig.iconSize) : ({})
     font.pixelSize: icon ? BarConfig.iconSize : BarConfig.textSize
     font.weight: icon ? Font.Normal : BarConfig.textWeight
     verticalAlignment: Text.AlignVCenter

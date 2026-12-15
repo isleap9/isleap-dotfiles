@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import qs
 import qs.components
 
-// Desktop widgets, night light and on-screen popups
+// Desktop widgets and night light
 Page {
     Section {
         title: "Desktop widgets"
@@ -85,11 +85,4 @@ Page {
         }
     }
 
-    Section {
-        title: "On-screen popups"
-        Option {
-            label: "Volume, microphone, caps lock and layout popups"
-            MSwitch { checked: Config.osd.enabled; onToggled: Config.osd.enabled = !checked }
-        }
-    }
 }

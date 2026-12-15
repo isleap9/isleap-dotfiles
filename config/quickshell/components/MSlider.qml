@@ -28,6 +28,7 @@ Item {
         width: Math.max(root.trackHeight, root.handleX - 5)
         height: root.trackHeight
         radius: height / 2
+        antialiasing: true
         color: root.color
         topRightRadius: 3; bottomRightRadius: 3
         Behavior on width { enabled: !area.pressed; NumberAnimation { duration: 120 } }
@@ -39,6 +40,7 @@ Item {
         width: root.width - x
         height: root.trackHeight
         radius: height / 2
+        antialiasing: true
         color: root.trackColor
         topLeftRadius: 3; bottomLeftRadius: 3
         Behavior on x { enabled: !area.pressed; NumberAnimation { duration: 120 } }
@@ -50,6 +52,7 @@ Item {
         width: 4
         height: area.pressed ? root.height : root.height - 4
         radius: 2
+        antialiasing: true
         color: root.color
         Behavior on x { enabled: !area.pressed; NumberAnimation { duration: 120 } }
         Behavior on height { NumberAnimation { duration: 100 } }

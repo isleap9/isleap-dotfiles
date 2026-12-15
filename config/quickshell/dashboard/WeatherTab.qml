@@ -165,6 +165,7 @@ Item {
                         height: (chart.plotBottom - chart.plotTop) * modelData.rain / 100 * 0.6
                         y: chart.plotBottom - height
                         radius: 3
+                        antialiasing: true
                         color: Theme.blue
                         opacity: 0.35
                     }
@@ -405,6 +406,7 @@ Item {
         implicitWidth: 40
         implicitHeight: 28
         radius: 14
+        antialiasing: true
         color: current ? Theme.accent : ubArea.containsMouse ? Theme.bg3 : Theme.bg2
         Text {
             anchors.centerIn: parent

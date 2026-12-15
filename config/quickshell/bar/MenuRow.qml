@@ -19,6 +19,7 @@ Rectangle {
     implicitWidth: content.implicitWidth + 24
     implicitHeight: 42
     radius: 12
+    antialiasing: true
     opacity: enabled ? 1 : 0.38
     color: area.containsMouse && enabled ? Theme.bg3 : "transparent"
 
@@ -42,6 +43,7 @@ Rectangle {
             visible: row.check !== QsMenuButtonType.None
             implicitWidth: 18; implicitHeight: 18
             radius: row.check === QsMenuButtonType.RadioButton ? 9 : 4
+            antialiasing: true
             color: row.checked ? Theme.accent : "transparent"
             border.width: row.checked ? 0 : 2
             border.color: Theme.fg2

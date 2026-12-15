@@ -133,6 +133,7 @@ LazyLoader {
                     height: parent.height + overhang
                     radius: Config.panels.radius
                     color: win.fill
+                    antialiasing: true
                     border.width: win.attached ? BarConfig.borderWidth : 1
                     border.color: win.attached ? BarConfig.borderColor : Theme.bg3
                 }
@@ -163,6 +164,7 @@ LazyLoader {
                         implicitWidth: tabRow.implicitWidth + 8
                         implicitHeight: 44
                         radius: 22
+                        antialiasing: true
                         color: Theme.bg1
 
                         RowLayout {
@@ -178,6 +180,7 @@ LazyLoader {
                                     implicitWidth: tabLabel.implicitWidth + 32
                                     implicitHeight: 36
                                     radius: 18
+                                    antialiasing: true
                                     color: current ? Theme.accent : tabArea.containsMouse ? Theme.bg3 : "transparent"
                                     Behavior on color { ColorAnimation { duration: 150 } }
                                     Row {
@@ -222,6 +225,7 @@ LazyLoader {
                         implicitWidth: editRow.implicitWidth + 28
                         implicitHeight: 40
                         radius: 20
+                        antialiasing: true
                         color: win.editMode ? Theme.accent : editArea.containsMouse ? Theme.bg2 : Theme.bg1
                         Row {
                             id: editRow

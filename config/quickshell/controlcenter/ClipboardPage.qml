@@ -148,6 +148,7 @@ ColumnLayout {
         implicitHeight: 34
         implicitWidth: tabRow.implicitWidth + 28
         radius: 17
+        antialiasing: true
         color: danger ? Theme.red : active ? Theme.accent : tabArea.containsMouse ? Theme.bg3 : Theme.bg1
 
         RowLayout {

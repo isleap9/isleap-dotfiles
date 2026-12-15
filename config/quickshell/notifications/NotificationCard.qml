@@ -58,6 +58,7 @@ Rectangle {
     implicitHeight: content.implicitHeight + 34
     radius: 18
     color: surfaceColor
+    antialiasing: true
     border.width: 1
     border.color: hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.25)
         : critical ? Qt.rgba(Theme.red.r, Theme.red.g, Theme.red.b, 0.3)
@@ -72,6 +73,7 @@ Rectangle {
         anchors.fill: parent
         visible: card.elevated
         radius: parent.radius
+        antialiasing: true
         color: "black"
         layer.enabled: card.elevated
         layer.effect: MultiEffect {
@@ -86,6 +88,7 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: parent.radius
+        antialiasing: true
         visible: card.urgency !== NotificationUrgency.Normal
         color: Qt.rgba(card.tone.r, card.tone.g, card.tone.b, card.critical ? 0.08 : 0.04)
     }
@@ -95,6 +98,7 @@ Rectangle {
         anchors { top: parent.top; left: parent.left; right: parent.right; topMargin: 1; leftMargin: 20; rightMargin: 20 }
         height: 2.5
         radius: 1.25
+        antialiasing: true
         color: card.tone
         opacity: card.urgency === NotificationUrgency.Low ? 0.3 : 0.65
         SequentialAnimation on opacity {
@@ -109,6 +113,7 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: parent.radius
+        antialiasing: true
         color: Theme.fg1
         opacity: card.hovered && !card.dragging ? 0.035 : 0
         Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
@@ -143,6 +148,7 @@ Rectangle {
                 Layout.preferredHeight: 36
                 Layout.alignment: Qt.AlignTop
                 radius: 12
+                antialiasing: true
                 color: Qt.rgba(card.tone.r, card.tone.g, card.tone.b, 0.12)
 
                 IconImage {
@@ -194,6 +200,7 @@ Rectangle {
                 Layout.preferredHeight: 26
                 Layout.alignment: Qt.AlignTop
                 radius: 13
+                antialiasing: true
                 color: closeArea.containsMouse ? Qt.rgba(Theme.red.r, Theme.red.g, Theme.red.b, 0.12) : "transparent"
                 Behavior on color { ColorAnimation { duration: 120 } }
                 Text {
@@ -262,6 +269,7 @@ Rectangle {
                     width: actLabel.implicitWidth + 22
                     height: 28
                     radius: 14
+                    antialiasing: true
                     color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, actArea.containsMouse ? 0.18 : 0.10)
                     Behavior on color { ColorAnimation { duration: 120 } }
                     scale: actArea.pressed ? 0.94 : 1
@@ -304,6 +312,7 @@ Rectangle {
         anchors { bottom: parent.bottom; left: parent.left; right: parent.right; bottomMargin: 7; leftMargin: 18; rightMargin: 18 }
         height: 2
         radius: 1
+        antialiasing: true
         visible: card.popup && !card.critical
         opacity: card.hovered ? 0 : 1
         Behavior on opacity { NumberAnimation { duration: 150 } }
@@ -312,6 +321,7 @@ Rectangle {
             width: parent.width * card.life
             height: parent.height
             radius: 1
+            antialiasing: true
             color: Qt.rgba(card.tone.r, card.tone.g, card.tone.b, 0.5)
         }
     }

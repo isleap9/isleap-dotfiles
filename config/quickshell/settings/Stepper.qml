@@ -23,6 +23,7 @@ Rectangle {
     implicitWidth: 150
     implicitHeight: 34
     radius: 17
+    antialiasing: true
     color: Theme.bg2
 
     // Inside a page that scrolls, the wheel scrolls the page instead of changing the value
@@ -56,6 +57,7 @@ Rectangle {
         property alias text: label.text
         signal pressed
         implicitWidth: 34; implicitHeight: 34; radius: 17
+        antialiasing: true
         color: area.containsMouse && enabled ? Theme.bg3 : "transparent"
         opacity: enabled ? 1 : 0.35
         Text {

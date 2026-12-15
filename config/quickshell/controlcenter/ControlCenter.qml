@@ -76,6 +76,7 @@ LazyLoader {
             transform: Translate { y: loader.motion.offset }
             radius: 24
             color: Theme.bg0
+            antialiasing: true
             border.color: Theme.bg3
             border.width: 1
 

@@ -14,6 +14,7 @@ Rectangle {
     implicitHeight: 34
     implicitWidth: chipRow.implicitWidth + 24
     radius: chipArea.pressed ? 10 : 17
+    antialiasing: true
     Behavior on radius { NumberAnimation { duration: 120 } }
     color: selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2) : "transparent"
     border.width: selected ? 0 : 1
@@ -24,6 +25,7 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: parent.radius
+        antialiasing: true
         color: chip.selected ? Theme.accent : Theme.fg1
         opacity: chipArea.pressed ? 0.12 : chipArea.containsMouse ? 0.08 : 0
     }

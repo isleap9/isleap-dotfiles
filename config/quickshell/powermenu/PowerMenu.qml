@@ -70,6 +70,7 @@ LazyLoader {
             radius: 36
             // Same color and transparency as the bar
             color: BarConfig.solidColor
+            antialiasing: true
             border.width: BarConfig.borderWidth > 0 ? BarConfig.borderWidth : 1
             border.color: BarConfig.borderWidth > 0 ? BarConfig.borderColor : Qt.rgba(Theme.fg1.r, Theme.fg1.g, Theme.fg1.b, 0.08)
             Behavior on implicitWidth { NumberAnimation { duration: 280; easing.type: Easing.BezierSpline; easing.bezierCurve: Motion.emphasizedDecel } }
@@ -128,6 +129,7 @@ LazyLoader {
                     implicitHeight: 30
                     implicitWidth: upRow.implicitWidth + 24
                     radius: 15
+                    antialiasing: true
                     color: BarConfig.surface(Theme.bg1)
                     Row {
                         id: upRow
@@ -158,6 +160,7 @@ LazyLoader {
                             implicitWidth: lit ? 150 : 96
                             implicitHeight: 96
                             radius: lit ? 28 : 48
+                            antialiasing: true
                             color: isConfirming ? Theme.red : isSelected ? Theme.accent : BarConfig.surface(Theme.bg1)
                             Behavior on implicitWidth { NumberAnimation { duration: 340; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
                             Behavior on radius { NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
@@ -189,6 +192,7 @@ LazyLoader {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: parent.radius
+                                antialiasing: true
                                 color: btn.onColor
                                 opacity: area.containsMouse && !btn.lit ? 0.08 : 0
                                 Behavior on opacity { NumberAnimation { duration: 120 } }

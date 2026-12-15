@@ -56,11 +56,13 @@ Pill {
             Layout.fillWidth: true
             implicitHeight: 3
             radius: 1.5
+            antialiasing: true
             color: Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.2)
             Rectangle {
                 width: parent.width * Math.min(1, root.muted ? 0 : root.volume / 100)
                 height: parent.height
                 radius: parent.radius
+                antialiasing: true
                 color: BarConfig.accentColor
                 Behavior on width { NumberAnimation { duration: 150 } }
             }

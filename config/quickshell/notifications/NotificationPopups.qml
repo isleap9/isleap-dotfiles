@@ -90,6 +90,7 @@ PanelWindow {
             Rectangle {
                 anchors.fill: card
                 radius: card.radius
+                antialiasing: true
                 visible: !slot.swiped && Math.abs(slot.dragX) > 20
                 opacity: Math.min(0.85, Math.abs(slot.dragX) / (slot.threshold * 1.5))
                 color: slot.dragX > 0 ? Qt.rgba(Theme.red.r, Theme.red.g, Theme.red.b, 0.08)

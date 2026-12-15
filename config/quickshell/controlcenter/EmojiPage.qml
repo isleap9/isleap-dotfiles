@@ -35,6 +35,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 44
         radius: 22
+        antialiasing: true
         color: Theme.bg1
 
         RowLayout {

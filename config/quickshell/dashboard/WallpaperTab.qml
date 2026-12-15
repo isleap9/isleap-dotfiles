@@ -54,6 +54,7 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: 48
                 radius: 24
+                antialiasing: true
                 color: Theme.bg1
                 border.width: search.activeFocus ? 2 : 0
                 border.color: Theme.accent

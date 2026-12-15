@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs
+import qs.components
 
 Page {
     id: page
@@ -29,6 +30,7 @@ Page {
                     Layout.fillWidth: true
                     implicitHeight: 74
                     radius: 14
+                    antialiasing: true
                     color: modelData.colors[0] ?? Theme.bg2
                     border.width: active ? 3 : 1
                     border.color: active ? Theme.accent : area.containsMouse ? Theme.fg2 : Theme.bg3
@@ -105,19 +107,6 @@ Page {
             }
         }
         Option {
-            label: "Icon style"
-            description: "Google's Material Symbols, used for every icon in the shell"
-            Dropdown {
-                current: Theme.iconFont
-                options: [
-                    { value: "Material Symbols Rounded", label: "Rounded", description: "Soft corners (default)", preview: "Material Symbols Rounded" },
-                    { value: "Material Symbols Outlined", label: "Outlined", description: "Classic Material look", preview: "Material Symbols Outlined" },
-                    { value: "Material Symbols Sharp", label: "Sharp", description: "Square corners", preview: "Material Symbols Sharp" }
-                ].filter(o => Qt.fontFamilies().includes(o.value))
-                onSelected: v => Config.appearance.iconFont = v
-            }
-        }
-        Option {
             label: "Font size"
             Stepper {
                 value: Config.appearance.fontSize
@@ -129,14 +118,32 @@ Page {
     }
 
     Section {
-        title: "Motion"
+        title: "Icons"
+        description: "Google's Material Symbols, used for every icon in the shell"
         Option {
-            label: "Animations"
-            description: "Speed of bar and popup animations"
+            label: "Icon style"
+            Dropdown {
+                current: Theme.iconFont
+                options: [
+                    { value: "Material Symbols Rounded", label: "Rounded", description: "Soft corners (default)", preview: "Material Symbols Rounded" },
+                    { value: "Material Symbols Outlined", label: "Outlined", description: "Classic Material look", preview: "Material Symbols Outlined" },
+                    { value: "Material Symbols Sharp", label: "Sharp", description: "Square corners", preview: "Material Symbols Sharp" }
+                ].filter(o => Qt.fontFamilies().includes(o.value))
+                onSelected: v => Config.appearance.iconFont = v
+            }
+        }
+        Option {
+            label: "Always filled"
+            description: Config.icons.filled ? "Icons are always solid" : "Outlined, filling in smoothly on hover and when something is on (Material 3)"
+            MSwitch { checked: Config.icons.filled; onToggled: Config.icons.filled = !checked }
+        }
+        Option {
+            label: "Icon weight"
+            description: "Stroke thickness at rest; icons get bolder as they fill"
             Segmented {
-                options: [[0, "Off"], [0.5, "Fast"], [1, "Normal"], [2, "Slow"]]
-                current: Config.appearance.animationSpeed
-                onSelected: v => Config.appearance.animationSpeed = v
+                options: [[300, "Light"], [400, "Regular"], [500, "Medium"], [600, "Bold"]]
+                current: Config.icons.weight
+                onSelected: v => Config.icons.weight = v
             }
         }
     }

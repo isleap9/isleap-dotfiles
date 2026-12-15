@@ -44,6 +44,7 @@ LazyLoader {
             height: parent.height
             radius: 28
             color: BarConfig.surface(Theme.bg0)
+            antialiasing: true
             focus: true
             Keys.onEscapePressed: Globals.notifCenterOpen = false
 
@@ -75,6 +76,7 @@ LazyLoader {
                         implicitHeight: 22
                         implicitWidth: Math.max(22, countText.implicitWidth + 12)
                         radius: 11
+                        antialiasing: true
                         color: Theme.accent
                         Text {
                             id: countText

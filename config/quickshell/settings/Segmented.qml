@@ -13,6 +13,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 8
     implicitHeight: 34
     radius: 17
+    antialiasing: true
     color: Theme.bg2
 
     RowLayout {
@@ -29,6 +30,7 @@ Rectangle {
                 implicitWidth: label.implicitWidth + 24
                 implicitHeight: 28
                 radius: 14
+                antialiasing: true
                 color: active ? Theme.accent : area.containsMouse ? Theme.bg3 : "transparent"
                 Behavior on color { ColorAnimation { duration: 120 } }
                 Text {

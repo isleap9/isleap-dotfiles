@@ -140,6 +140,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: sliders.implicitHeight + 24
         radius: 24
+        antialiasing: true
         color: BarConfig.surface(Theme.bg1)
 
         ColumnLayout {
@@ -228,6 +229,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 78
         radius: 24
+        antialiasing: true
         color: BarConfig.surface(Theme.bg1)
 
         RowLayout {
@@ -284,11 +286,13 @@ ColumnLayout {
                             width: 56
                             height: 4
                             radius: 2
+                            antialiasing: true
                             color: Theme.bg3
                             Rectangle {
                                 width: parent.width * Math.min(1, stat.modelData.value / 100)
                                 height: parent.height
                                 radius: 2
+                                antialiasing: true
                                 color: stat.modelData.value > 85 ? Theme.red : Theme.accent
                                 Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
                             }
@@ -314,6 +318,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 88
         radius: 24
+        antialiasing: true
         color: BarConfig.surface(Theme.bg1)
 
         RowLayout {
@@ -376,6 +381,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: notifCol.implicitHeight + 28
         radius: 24
+        antialiasing: true
         color: BarConfig.surface(Theme.bg1)
         Behavior on implicitHeight { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
 
@@ -400,6 +406,7 @@ ColumnLayout {
                     implicitHeight: 20
                     implicitWidth: Math.max(20, countText.implicitWidth + 10)
                     radius: 10
+                    antialiasing: true
                     color: Theme.accent
                     Text {
                         id: countText
@@ -418,6 +425,7 @@ ColumnLayout {
                     implicitHeight: 30
                     implicitWidth: clearText.implicitWidth + 20
                     radius: 15
+                    antialiasing: true
                     color: clearArea.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.12) : "transparent"
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Text {

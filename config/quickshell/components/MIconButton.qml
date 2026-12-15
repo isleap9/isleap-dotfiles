@@ -17,6 +17,7 @@ Rectangle {
     implicitWidth: size
     implicitHeight: size
     radius: area.pressed ? size / 3 : size / 2
+    antialiasing: true
     Behavior on radius { NumberAnimation { duration: 120 } }
     opacity: enabled ? 1 : 0.38
     color: style === "filled" ? Theme.accent
@@ -26,6 +27,7 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: parent.radius
+        antialiasing: true
         color: root.fg
         opacity: area.pressed ? 0.12 : area.containsMouse ? 0.08 : 0
     }

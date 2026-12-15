@@ -37,6 +37,7 @@ Pill {
             Rectangle {
                 anchors.fill: parent
                 radius: height / 3
+                antialiasing: true
                 color: root.textColor
                 opacity: area.containsMouse ? 0.12 : 0
             }
@@ -51,6 +52,7 @@ Pill {
                 width: app.modelData.activated ? 16 : 5
                 height: 3
                 radius: 1.5
+                antialiasing: true
                 color: app.modelData.activated ? BarConfig.accentColor : root.textColor
                 opacity: app.modelData.activated ? 1 : 0.4
                 Behavior on width { NumberAnimation { duration: 150 } }

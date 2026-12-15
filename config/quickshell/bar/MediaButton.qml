@@ -15,6 +15,7 @@ Rectangle {
     implicitWidth: size
     implicitHeight: size
     radius: width / 2
+    antialiasing: true
     opacity: enabled ? 1 : 0.35
     color: filled ? BarConfig.accentColor : area.containsMouse ? Qt.rgba(tint.r, tint.g, tint.b, 0.15) : "transparent"
     scale: area.pressed ? 0.9 : 1

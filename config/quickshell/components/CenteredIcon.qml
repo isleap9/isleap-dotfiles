@@ -10,8 +10,10 @@ Text {
     anchors.fill: parent
     horizontalAlignment: Text.AlignHCenter
     verticalAlignment: Text.AlignVCenter
+    renderType: Text.NativeRendering
     font.family: Theme.iconFont
-    font.variableAxes: Theme.iconAxesWith(fill)
+    font.hintingPreference: Font.PreferNoHinting
+    font.variableAxes: Theme.iconAxesWith(fill, size)
     font.pixelSize: size
     Behavior on color { ColorAnimation { duration: 120 } }
 }

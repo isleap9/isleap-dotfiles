@@ -82,6 +82,7 @@ Variants {
                             implicitWidth: wRow.implicitWidth + 40
                             implicitHeight: 80
                             radius: 40
+                            antialiasing: true
                             color: Qt.rgba(Theme.bg1.r, Theme.bg1.g, Theme.bg1.b, 0.82)
                             RowLayout {
                                 id: wRow
@@ -120,6 +121,7 @@ Variants {
                             implicitWidth: 380
                             implicitHeight: 80
                             radius: 40
+                            antialiasing: true
                             color: Qt.rgba(Theme.bg1.r, Theme.bg1.g, Theme.bg1.b, 0.82)
                             readonly property var p: Players.active
 

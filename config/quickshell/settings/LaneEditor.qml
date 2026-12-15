@@ -17,6 +17,7 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: column.implicitHeight + 24
     radius: 16
+    antialiasing: true
     color: Theme.bg2
 
     ColumnLayout {
@@ -82,6 +83,7 @@ Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 48
                     radius: 12
+                    antialiasing: true
                     color: entry.optionsOpen ? Theme.bg3 : rowHover.hovered ? Theme.bg1 : "transparent"
 
                     HoverHandler { id: rowHover }
@@ -240,6 +242,7 @@ Rectangle {
                     implicitWidth: chipRow.implicitWidth + 24
                     implicitHeight: 32
                     radius: 16
+                    antialiasing: true
                     color: chipArea.containsMouse ? Theme.accent : Theme.bg1
 
                     Row {

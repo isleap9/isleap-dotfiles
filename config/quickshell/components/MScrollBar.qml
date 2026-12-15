@@ -38,6 +38,7 @@ Item {
         width: bar.hot ? 8 : 4
         Behavior on width { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
         radius: width / 2
+        antialiasing: true
         color: bar.hot ? Theme.accent : Theme.fg2
         opacity: bar.hot ? 0.9 : 0.5
         Behavior on color { ColorAnimation { duration: 150 } }

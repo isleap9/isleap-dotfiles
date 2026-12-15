@@ -16,6 +16,7 @@ Rectangle {
     implicitWidth: size
     implicitHeight: size
     radius: size / 2
+    antialiasing: true
     opacity: enabled ? 1 : 0.35
     color: filled ? (area.containsMouse ? Qt.lighter(Theme.accent, 1.1) : Theme.accent)
         : active ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)

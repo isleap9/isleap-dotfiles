@@ -3,27 +3,8 @@ import QtQuick.Layouts
 import qs
 import qs.components
 
-// Icons, panels (dashboard, quick settings, menus), hover cards, on-screen popups
+// Panels (dashboard, quick settings, menus), hover cards and on-screen popups
 Page {
-    Section {
-        title: "Icons"
-        description: "Material Symbols (Rounded), used everywhere in the shell"
-        Option {
-            label: "Always filled"
-            description: Config.icons.filled ? "Icons are always solid" : "Outlined, filling in smoothly on hover and when something is on (Material 3)"
-            MSwitch { checked: Config.icons.filled; onToggled: Config.icons.filled = !checked }
-        }
-        Option {
-            label: "Icon weight"
-            description: "Stroke thickness"
-            Segmented {
-                options: [[300, "Light"], [400, "Regular"], [500, "Medium"], [600, "Bold"]]
-                current: Config.icons.weight
-                onSelected: v => Config.icons.weight = v
-            }
-        }
-    }
-
     Section {
         title: "Panels"
         description: "Dashboard, quick settings and tray menus"

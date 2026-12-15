@@ -17,6 +17,7 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: 56
     radius: 16
+    antialiasing: true
     color: selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
         : area.containsMouse && clickable ? Theme.bg2 : "transparent"
 

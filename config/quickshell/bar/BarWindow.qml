@@ -87,6 +87,7 @@ PanelWindow {
             topLeftRadius: bar.atBottom && joinLeft ? 0 : radius
             topRightRadius: bar.atBottom && joinRight ? 0 : radius
             color: BarConfig.solidColor
+            antialiasing: true
             border.width: BarConfig.borderWidth
             border.color: BarConfig.borderColor
             Behavior on color { ColorAnimation { duration: Theme.animMs } }

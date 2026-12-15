@@ -123,6 +123,7 @@ Item {
                         implicitWidth: chipRow.implicitWidth + 20
                         implicitHeight: 28
                         radius: 14
+                        antialiasing: true
                         color: current ? Theme.accent : chipArea.containsMouse ? Theme.bg3 : Qt.rgba(Theme.bg2.r, Theme.bg2.g, Theme.bg2.b, 0.7)
                         Row {
                             id: chipRow
@@ -256,6 +257,7 @@ Item {
                     implicitWidth: Math.min(outRow.implicitWidth + 24, 260)
                     implicitHeight: 34
                     radius: 17
+                    antialiasing: true
                     color: outArea.containsMouse || root.outputsOpen ? Theme.bg3 : Qt.rgba(Theme.bg2.r, Theme.bg2.g, Theme.bg2.b, 0.8)
                     Row {
                         id: outRow
@@ -325,6 +327,7 @@ Item {
         width: 360
         height: outList.implicitHeight + 12
         radius: 16
+        antialiasing: true
         color: Theme.bg2
         border.width: 1
         border.color: Theme.bg4
@@ -342,6 +345,7 @@ Item {
                     width: outList.width
                     height: 38
                     radius: 12
+                    antialiasing: true
                     color: itemArea.containsMouse ? Theme.bg3 : "transparent"
                     Row {
                         anchors.verticalCenter: parent.verticalCenter

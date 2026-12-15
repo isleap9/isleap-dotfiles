@@ -10,11 +10,13 @@ Rectangle {
     implicitWidth: label.implicitWidth + 48
     implicitHeight: 40
     radius: 20
+    antialiasing: true
     opacity: enabled ? 1 : 0.4
     color: filled ? Theme.accent : "transparent"
     Rectangle {
         anchors.fill: parent
         radius: parent.radius
+        antialiasing: true
         color: btn.filled ? Theme.bg0 : Theme.accent
         opacity: area.pressed ? 0.16 : area.containsMouse ? 0.1 : 0
     }

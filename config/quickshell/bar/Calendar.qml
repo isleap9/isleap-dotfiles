@@ -71,6 +71,7 @@ ColumnLayout {
                 Layout.preferredWidth: 36
                 Layout.preferredHeight: 34
                 radius: 17
+                antialiasing: true
                 color: isToday ? Theme.accent : "transparent"
 
                 Text {

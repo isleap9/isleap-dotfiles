@@ -14,6 +14,7 @@ Rectangle {
     implicitWidth: 30
     implicitHeight: 30
     radius: 15
+    antialiasing: true
     opacity: enabled ? 1 : 0.3
     color: active ? Theme.accent
          : area.containsMouse && enabled ? (danger ? Theme.red : Theme.bg3)

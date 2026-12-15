@@ -18,6 +18,7 @@ Rectangle {
     implicitHeight: Theme.barHeight
     implicitWidth: row.implicitWidth + padding * 2
     radius: height / 2 * BarConfig.roundness
+    antialiasing: true
     color: grouped ? BarConfig.pillColor : "transparent"
     border.width: grouped ? BarConfig.borderWidth : 0
     border.color: BarConfig.borderColor
@@ -59,6 +60,7 @@ Rectangle {
                     width: parent.width
                     height: Math.min(parent.height - 6, 34)
                     radius: height / 2
+                    antialiasing: true
                     color: BarConfig.bubbleColor
                 }
 

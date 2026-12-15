@@ -45,6 +45,7 @@ Pill {
         implicitHeight: root.size[0] + 6
         implicitWidth: root.style === "classic" ? Math.max(100, dots.implicitWidth + 6) : dots.implicitWidth
         radius: height / 2
+        antialiasing: true
         color: root.style === "classic" ? Theme.bg3 : "transparent"
 
         RowLayout {
@@ -68,6 +69,7 @@ Pill {
                     implicitHeight: root.size[0]
                     implicitWidth: active ? root.size[2] : hover.containsMouse ? root.size[3] : root.size[1]
                     radius: height / 2
+                    antialiasing: true
                     color: {
                         if (active) return root.activeColor;
                         if (root.style === "classic") return Theme.fg2;
@@ -93,6 +95,7 @@ Pill {
                         width: 9
                         height: 9
                         radius: 4.5
+                        antialiasing: true
                         color: Theme.fg1
                     }
 

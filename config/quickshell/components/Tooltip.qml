@@ -137,6 +137,7 @@ PanelWindow {
                 bottomLeftRadius: tip.flushLeft && tip.atBottom ? 0 : radius
                 bottomRightRadius: tip.flushRight && tip.atBottom ? 0 : radius
                 color: tip.fill
+                antialiasing: true
                 border.width: tip.attached ? 0 : 1
                 border.color: Theme.bg3
             }

@@ -66,6 +66,7 @@ Page {
                     Layout.fillWidth: true
                     implicitHeight: 52
                     radius: 14
+                    antialiasing: true
                     color: active ? Theme.accent : area.containsMouse ? Theme.bg3 : Theme.bg2
                     Column {
                         anchors.verticalCenter: parent.verticalCenter

@@ -42,6 +42,7 @@ Rectangle {
     color: ownBackground !== ""
         ? BarConfig.withOpacity(BarConfig.color(ownBackground, Theme.bg1), BarConfig.bgOpacity)
         : flat ? "transparent" : BarConfig.pillColor
+    antialiasing: true
     border.width: flat && ownBackground === "" ? 0 : BarConfig.borderWidth
     border.color: BarConfig.borderColor
 
@@ -54,6 +55,7 @@ Rectangle {
         width: parent.width
         height: Math.min(parent.height - 6, 34)
         radius: height / 2
+        antialiasing: true
         color: BarConfig.bubbleColor
     }
 
@@ -69,6 +71,7 @@ Rectangle {
         width: pill.showBubble ? pill.width : pill.flat ? Math.max(h, row.implicitWidth + 16) : pill.width
         height: pill.showBubble ? Math.min(pill.height - 6, 34) : pill.flat ? h : pill.height
         radius: pill.flat ? h / 2 : pill.radius
+        antialiasing: true
         color: pill.textColor
         opacity: !pill.interactive || !pill.stateLayer ? 0 : mouse.pressed ? 0.16 : mouse.containsMouse ? 0.08 : 0
         Behavior on opacity { NumberAnimation { duration: 120 } }

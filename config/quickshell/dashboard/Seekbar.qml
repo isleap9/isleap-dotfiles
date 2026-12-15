@@ -21,12 +21,14 @@ Item {
         width: parent.width
         height: root.thickness
         radius: height / 2
+        antialiasing: true
         color: Theme.bg3
 
         Rectangle {
             width: parent.width * root.shown
             height: parent.height
             radius: height / 2
+            antialiasing: true
             color: root.color
         }
     }

@@ -15,6 +15,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 28
     implicitHeight: 34
     radius: 17
+    antialiasing: true
     color: danger ? Theme.red : primary ? Theme.accent : area.containsMouse ? Theme.bg3 : Theme.bg2
 
     RowLayout {

@@ -50,6 +50,7 @@ Pill {
         implicitWidth: code.implicitWidth + 16
         implicitHeight: Math.min(26, Theme.barHeight - 12)
         radius: 8
+        antialiasing: true
         // Inside a shared bubble the bubble is the background; on its own it's a tonal chip
         color: root.inGroup ? Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, root.pressed ? 0.16 : root.hovered ? 0.08 : 0)
             : Qt.rgba(BarConfig.accentColor.r, BarConfig.accentColor.g, BarConfig.accentColor.b, root.pressed ? 0.34 : root.hovered ? 0.26 : 0.18)

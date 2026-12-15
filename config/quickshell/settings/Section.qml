@@ -35,6 +35,7 @@ ColumnLayout {
         implicitHeight: card.implicitHeight + 8
         radius: 18
         color: Theme.bg1
+        antialiasing: true
 
         ColumnLayout {
             id: card

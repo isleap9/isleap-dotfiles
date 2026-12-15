@@ -100,6 +100,7 @@ Item {
         width: 440
         height: Math.min(parent.height - 80, 580)
         radius: 28
+        antialiasing: true
         color: Theme.bg1
         scale: dlg.open ? 1 : 0.9
         opacity: dlg.open ? 1 : 0
@@ -161,6 +162,7 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: 44
                 radius: 22
+                antialiasing: true
                 color: Theme.bg0
                 border.width: search.activeFocus ? 2 : 0
                 border.color: Theme.accent
@@ -223,10 +225,12 @@ Item {
                     width: appList.width - (appList.contentHeight > appList.height ? 12 : 0)
                     height: 52
                     radius: 26
+                    antialiasing: true
                     color: current ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : "transparent"
                     Rectangle {
                         anchors.fill: parent
                         radius: parent.radius
+                        antialiasing: true
                         color: Theme.fg1
                         opacity: rowArea.pressed ? 0.12 : rowArea.containsMouse ? 0.08 : 0
                         Behavior on opacity { NumberAnimation { duration: 100 } }
@@ -268,6 +272,7 @@ Item {
                             implicitHeight: 24
                             implicitWidth: defLabel.implicitWidth + 20
                             radius: 12
+                            antialiasing: true
                             color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
                             Text {
                                 id: defLabel
@@ -298,6 +303,7 @@ Item {
                         anchors.fill: parent
                         anchors.topMargin: 4
                         radius: 24
+                        antialiasing: true
                         color: Theme.fg1
                         opacity: allArea.pressed ? 0.12 : allArea.containsMouse ? 0.08 : 0
                     }

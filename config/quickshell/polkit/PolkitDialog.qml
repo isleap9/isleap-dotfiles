@@ -55,6 +55,7 @@ Scope {
                 width: 440
                 height: col.implicitHeight + 48
                 radius: 28
+                antialiasing: true
                 color: Theme.bg1
                 border.width: 1
                 border.color: Theme.bg3
@@ -143,6 +144,7 @@ Scope {
                         Layout.fillWidth: true
                         implicitHeight: 56
                         radius: 16
+                        antialiasing: true
                         color: "transparent"
                         border.width: pw.activeFocus ? 2 : 1
                         border.color: win.wrong ? Theme.red : pw.activeFocus ? Theme.accent : Theme.fg2

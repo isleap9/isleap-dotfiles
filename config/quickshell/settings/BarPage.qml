@@ -6,6 +6,8 @@ import qs.components
 Page {
     id: page
 
+    property string customTab: "look"
+
     Section {
         title: "Bar"
         description: "Your four Waybar layouts are kept exactly as imported. Custom is your own bar — the only one you can edit."
@@ -42,7 +44,24 @@ Page {
     // ── Custom bar editor ──
     Section {
         visible: BarConfig.isCustom
-        title: "Custom bar — look"
+        title: "Custom bar"
+        description: "Choose a section to edit"
+
+        Item {
+            Layout.fillWidth: true
+            implicitHeight: 54
+            Segmented {
+                anchors.centerIn: parent
+                options: [["look", "Look"], ["colors", "Colors"], ["text", "Text & icons"], ["widgets", "Widgets"], ["reset", "Start over"]]
+                current: page.customTab
+                onSelected: v => page.customTab = v
+            }
+        }
+    }
+
+    Section {
+        visible: BarConfig.isCustom && page.customTab === "look"
+        title: "Look & layout"
         Option {
             label: "Position"
             Segmented {
@@ -122,8 +141,8 @@ Page {
     }
 
     Section {
-        visible: BarConfig.isCustom
-        title: "Custom bar — colors"
+        visible: BarConfig.isCustom && page.customTab === "colors"
+        title: "Colors"
         description: "Theme colors follow the theme switcher. Each widget can override these under ⚙."
         Option {
             label: "Background"
@@ -160,8 +179,8 @@ Page {
     }
 
     Section {
-        visible: BarConfig.isCustom
-        title: "Custom bar — text and icons"
+        visible: BarConfig.isCustom && page.customTab === "text"
+        title: "Text & icons"
         Option {
             label: "Text size"
             description: (BarConfig.customLook.textSize ?? 0) > 0 ? "" : "Same as the app font size (Appearance)"
@@ -180,26 +199,11 @@ Page {
                 onSelected: v => BarConfig.setLook("textWeight", v)
             }
         }
-        Option {
-            id: resetLook
-            property bool pending: false
-            icon: "settings_backup_restore"
-            label: "Reset the look"
-            description: pending ? "Click again to reset colors, sizes and shape" : "Colors, sizes and shape back to the defaults. Widgets stay as they are."
-            PillButton {
-                text: resetLook.pending ? "Confirm reset" : "Reset"
-                onClicked: {
-                    if (resetLook.pending) { BarConfig.resetLook(); resetLook.pending = false; }
-                    else { resetLook.pending = true; lookTimer.restart(); }
-                }
-            }
-            Timer { id: lookTimer; interval: 4000; onTriggered: resetLook.pending = false }
-        }
     }
 
     Section {
-        visible: BarConfig.isCustom
-        title: "Custom bar — widgets"
+        visible: BarConfig.isCustom && page.customTab === "widgets"
+        title: "Widgets"
         description: "Use the arrows to reorder or move a widget to another lane, the gear for its options, and × to remove it. Changes show on the bar right away."
 
         ColumnLayout {
@@ -215,9 +219,25 @@ Page {
 
     Section {
         id: startOver
-        visible: BarConfig.isCustom
-        title: "Custom bar — start over"
+        visible: BarConfig.isCustom && page.customTab === "reset"
+        title: "Start over"
         property string pending: ""   // layout clicked once, waiting for a second click
+
+        Option {
+            id: resetLook
+            property bool pending: false
+            icon: "settings_backup_restore"
+            label: "Reset the look"
+            description: pending ? "Click again to reset colors, sizes and shape" : "Colors, sizes and shape back to the defaults. Widgets stay as they are."
+            PillButton {
+                text: resetLook.pending ? "Confirm reset" : "Reset"
+                onClicked: {
+                    if (resetLook.pending) { BarConfig.resetLook(); resetLook.pending = false; }
+                    else { resetLook.pending = true; lookTimer.restart(); }
+                }
+            }
+            Timer { id: lookTimer; interval: 4000; onTriggered: resetLook.pending = false }
+        }
 
         Option {
             icon: "settings_backup_restore"
