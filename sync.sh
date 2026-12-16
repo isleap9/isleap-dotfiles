@@ -23,7 +23,9 @@ mirror() {
 }
 
 echo "==> ~/.config"
-for dir in hypr quickshell qylock kitty matugen btop fastfetch cliphist menus xdg-desktop-portal; do
+# quickshell and matugen are symlinks into the separate isleap-shell repo, so
+# they are intentionally not mirrored back into this dotfiles repo.
+for dir in hypr qylock kitty btop fastfetch cliphist menus xdg-desktop-portal; do
     mirror "$CFG/$dir" "$DOTFILES/config/$dir"
 done
 for file in starship.toml mimeapps.list; do

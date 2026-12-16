@@ -10,6 +10,8 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
+SHELL_REPO="${ISLEAP_SHELL_REPO:-$HOME/Documents/GitHub/isleap-shell}"
+SHELL_URL="${ISLEAP_SHELL_URL:-https://github.com/isleap9/isleap-shell.git}"
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
 bold=$'\e[1m'; green=$'\e[32m'; yellow=$'\e[33m'; red=$'\e[31m'; reset=$'\e[0m'
@@ -111,6 +113,15 @@ fi
 yay -S --needed --noconfirm "${PKGS[@]}" "${EXTRA[@]}"
 
 # ── Configs ──────────────────────────────────────────────────────────────────
+step "Shell (isleap-shell)"
+if [[ ! -f "$SHELL_REPO/quickshell/shell.qml" ]]; then
+    note "cloning $SHELL_URL into $SHELL_REPO"
+    mkdir -p "$(dirname "$SHELL_REPO")"
+    git clone "$SHELL_URL" "$SHELL_REPO" \
+        || die "could not clone isleap-shell (set ISLEAP_SHELL_REPO to an existing checkout)"
+fi
+note "using shell repo at $SHELL_REPO"
+
 step "Backing up existing configs to $BACKUP"
 mkdir -p "$BACKUP"
 for item in "$REPO"/config/*; do
@@ -124,10 +135,25 @@ rmdir "$BACKUP" 2>/dev/null && note "nothing to back up" || true
 
 step "Copying configs"
 mkdir -p "$HOME/.config" "$HOME/.local/share"
-cp -a "$REPO/config/." "$HOME/.config/"
+for item in "$REPO"/config/*; do
+    name="$(basename "$item")"
+    # The shell and its matugen pipeline live in the separate isleap-shell repo.
+    case "$name" in
+        quickshell|matugen) continue ;;
+    esac
+    cp -a "$item" "$HOME/.config/"
+done
 cp -a "$REPO/local/share/." "$HOME/.local/share/"
-find "$HOME/.config/hypr/scripts" "$HOME/.config/quickshell/scripts" "$HOME/.config/waybar/scripts" \
-    -type f \( -name '*.sh' -o -name '*.py' \) -exec chmod +x {} +
+
+step "Linking shell and matugen configs"
+ln -sfn "$SHELL_REPO/quickshell" "$HOME/.config/quickshell"
+ln -sfn "$SHELL_REPO/matugen" "$HOME/.config/matugen"
+note "~/.config/quickshell -> $SHELL_REPO/quickshell"
+note "~/.config/matugen -> $SHELL_REPO/matugen"
+
+for dir in "$HOME/.config/hypr/scripts" "$HOME/.config/waybar/scripts" "$SHELL_REPO/scripts"; do
+    [[ -d "$dir" ]] && find "$dir" -type f \( -name '*.sh' -o -name '*.py' \) -exec chmod +x {} +
+done
 chmod +x "$HOME/.local/share/kio/servicemenus/"*.desktop   # KDE only runs executable service menus
 
 if [[ $WANT_NVIDIA == n ]]; then
