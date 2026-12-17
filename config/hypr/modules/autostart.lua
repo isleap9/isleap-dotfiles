@@ -3,7 +3,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 20")
     -- Polkit password prompts come from Quickshell (polkit/PolkitDialog.qml), not the KDE agent
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("~/.config/quickshell/scripts/launch.sh")
+    hl.exec_cmd("qs -n -d")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("wl-clip-persist --clipboard regular")

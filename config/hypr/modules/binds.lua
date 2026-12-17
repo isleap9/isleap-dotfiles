@@ -12,11 +12,11 @@ hl.bind(mainMod .. " + C",           hl.dsp.exec_cmd("code"))                   
 hl.bind(mainMod .. " + P",           hl.dsp.exec_cmd("qs ipc call powermenu toggle"))       -- power menu
 hl.bind(mainMod .. " + ALT + E",           hl.dsp.exec_cmd("dolphin"))                                        -- file manager
 hl.bind(mainMod .. " + E",           hl.dsp.exec_cmd("qs ipc call files launch"))                      -- Quickshell Files (new window each press)
-hl.bind(mainMod .. " + SPACE",       hl.dsp.exec_cmd("qs ipc call launcher toggle"))                                -- app launcher ($menu)
+hl.bind(mainMod .. " + SPACE",       hl.dsp.exec_cmd("qs ipc call drawers toggle launcher"))                       -- app launcher ($menu)
 hl.bind(mainMod .. " + A",           hl.dsp.exec_cmd("qs ipc call dashboard toggle"))                   -- dashboard
 hl.bind(mainMod .. " + X",           hl.dsp.exec_cmd("qs ipc call quicksettings toggle"))               -- quick settings
 hl.bind(mainMod .. " + TAB",         hl.dsp.exec_cmd("qs ipc call overview toggle"))                    -- workspace overview
-hl.bind(mainMod .. " + R",           hl.dsp.exec_cmd("~/.config/quickshell/scripts/launch.sh"))         -- quickshell reload
+hl.bind(mainMod .. " + R",           hl.dsp.exec_cmd("qs kill; sleep 0.2; qs -n -d"))                    -- quickshell reload
 hl.bind(mainMod .. " + D",           hl.dsp.exec_cmd("discord"))								-- discord
 hl.bind(mainMod .. " + M",			 hl.dsp.exec_cmd("spotify"))								-- spotify
 
@@ -83,13 +83,13 @@ hl.bind(mainMod .. " + SHIFT + S",   hl.dsp.exec_cmd("hyprshot -m region --outpu
 hl.bind(mainMod .. " + SHIFT + V",   hl.dsp.exec_cmd("qs ipc call controlcenter open capture"))
 
 -- Wallpaper selector
-hl.bind(mainMod .. " + SHIFT + W",   hl.dsp.exec_cmd("~/.config/quickshell/scripts/wallpaper-picker.sh"))
+hl.bind(mainMod .. " + SHIFT + W",   hl.dsp.exec_cmd("qs ipc call settings showPage wallpaper"))
 
 -- Theme switcher
-hl.bind(mainMod .. " + SHIFT + T",   hl.dsp.exec_cmd("qs ipc call controlcenter open themes"))
+hl.bind(mainMod .. " + SHIFT + T",   hl.dsp.exec_cmd("qs ipc call settings showPage appearance"))
 
 -- Control center
-hl.bind(mainMod .. " + ALT + SPACE",   hl.dsp.exec_cmd("qs ipc call controlcenter toggle"))
+hl.bind(mainMod .. " + ALT + SPACE",   hl.dsp.exec_cmd("qs ipc call drawers toggle controlcenter"))
 
 -- Lock screen
 hl.bind(mainMod .. " + SHIFT + L",   hl.dsp.exec_cmd("loginctl lock-session"))   -- locks with qylock (via hypridle)
